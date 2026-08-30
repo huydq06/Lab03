@@ -1,0 +1,68 @@
+﻿@using Lab03.Models
+
+@{
+    ViewData["Title"] = "Profile";
+
+    AccountModel? account = ViewBag.Account as AccountModel;
+}
+
+<div class="container py-4">
+    @if (account != null)
+    {
+        string gender = account.Gender switch
+        {
+            1 => "Nam",
+            2 => "Nữ",
+            _ => "Khác"
+        };
+        <div class="card mx-auto shadow-sm" style="max-width: 650px;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="~/Avatar/ava02.jpg"
+                         class="img-fluid rounded-start h-100"
+                         style="object-fit: cover;"
+                         alt="@account.Name" />
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h1 class="card-title h3">@account.Name</h1>
+                        <p>
+                            <strong>Email:</strong>
+                            @account.Email
+                        </p>
+                        <p>
+                            <strong>Số điện thoại:</strong>
+                            @account.Phone
+                        </p>
+                        <p>
+                            <strong>Địa chỉ:</strong>
+                            @account.Address
+                        </p>
+                        <p>
+                            <strong>Giới tính:</strong>
+                            @gender
+                        </p>
+                        <p>
+                            <strong>Ngày sinh:</strong>
+                            @account.BirthDay.ToString("dd/MM/yyyy")
+                        </p>
+                        <p>
+                            <strong>Giới thiệu:</strong>
+                            @account.Bio
+                        </p>
+                        <a href="@Url.RouteUrl("profile")"
+                           class="btn btn-success w-100 mt-auto">
+                            Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            Không tìm thấy thông tin tài khoản.
+        </div>
+    }
+</div>

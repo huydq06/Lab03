@@ -1,0 +1,73 @@
+@using Lab03.Models
+@model IEnumerable<ProductModel>
+
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+    List<CategoryModel> categories = ViewBag.Categories;
+    int? selectedCategoryId = ViewBag.CategoryId;
+}
+
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-12 col-md-3">
+            <h2 class="h5">DANH MỤC</h2>
+
+            <div class="list-group">
+                <a href="@Url.RouteUrl("products")"
+                   class="list-group-item list-group-item-action @(selectedCategoryId == null ? "active" : "")">
+                    Tất cả sản phẩm
+                </a>
+
+                @foreach (var category in categories)
+                {
+                    <a href="@Url.RouteUrl("products", new { categoryId = category.Id })"
+                       class="list-group-item list-group-item-action @(selectedCategoryId == category.Id ? "active" : "")">
+                        @category.Name
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-md-9">
+            <h1 class="h3 mb-4">Danh sách sản phẩm</h1>
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-warning">
+                    Không có sản phẩm trong danh mục này.
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var product in Model)
+                    {
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <img src="@Url.Content($"~/Avatar/{product.Image}")"
+                                     class="card-img-top"
+                                     alt="@product.Name"
+                                     style="width:100%; height:250px; object-fit:cover" />
+
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="card-title h5">@product.Name</h3>
+                                    <p class="mb-1 text-decoration-line-through text-muted">
+                                        Giá: @product.Price.ToString("N0") đ
+                                    </p>
+                                    <p class="card-text text-danger fw-bold">
+                                        Giá: @product.SalePrice.ToString("N0") đ
+                                    </p>
+
+                                    <a href="@Url.RouteUrl("product-detail", new { id = product.Id })"
+                                       class="btn btn-success w-100 mt-auto">
+                                        Chi tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

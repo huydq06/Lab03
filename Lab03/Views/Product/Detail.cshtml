@@ -1,0 +1,51 @@
+@using Lab03.Models
+@model ProductModel
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    CategoryModel? category = ViewBag.Category as CategoryModel;
+}
+
+<div class="container py-4">
+    <div class="card mx-auto shadow-sm" style="max-width: 800px;">
+        <div class="row g-0">
+            <div class="col-md-5">
+                <img src="@Url.Content($"~/Avatar/{Model.Image}")"
+                     class="img-fluid rounded-start h-100"
+                     style="object-fit: cover;"
+                     alt="@Model.Name" />
+            </div>
+
+            <div class="col-md-7">
+                <div class="card-body">
+                    <h1 class="card-title h3">@Model.Name</h1>
+                    <p>
+                        <strong>Danh mục:</strong>
+                        @(category?.Name ?? "Chưa phân loại")
+                    </p>
+                    <p class="text-decoration-line-through text-muted">
+                        <strong>Giá cũ:</strong>
+                        @Model.Price.ToString("N0") đ
+                    </p>
+                    <p class="text-danger fw-bold">
+                        <strong>Giá bán:</strong>
+                        @Model.SalePrice.ToString("N0") đ
+                    </p>
+                    <p>
+                        <strong>Mô tả:</strong>
+                        @Model.Description
+                    </p>
+                    <p>
+                        <strong>Ngày tạo:</strong>
+                        @Model.CreatedAt.ToString("dd/MM/yyyy")
+                    </p>
+
+                    <a href="@Url.RouteUrl("products")"
+                       class="btn btn-secondary">
+                        Quay lại danh sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
